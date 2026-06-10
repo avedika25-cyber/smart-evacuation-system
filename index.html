@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Evacuation System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SE</div>
+        <div>
+          <h1>Smart Evacuation System</h1>
+          <p>DAA route planner</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>City Map</h2>
+        <label for="locationCount">Locations</label>
+        <div class="inline-control">
+          <input id="locationCount" type="number" min="2" max="12" value="8">
+          <button id="createMapBtn" type="button">Create</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Add Road</h2>
+        <div class="grid-3">
+          <label>From<input id="roadFrom" type="number" min="1" value="1"></label>
+          <label>To<input id="roadTo" type="number" min="1" value="2"></label>
+          <label>Km<input id="roadWeight" type="number" min="1" value="4"></label>
+        </div>
+        <button id="addRoadBtn" type="button">Add Road</button>
+      </div>
+
+      <div class="panel">
+        <h2>Disaster Zones</h2>
+        <label for="blockedInput">Blocked locations</label>
+        <input id="blockedInput" type="text" value="4" placeholder="Example: 3, 5">
+        <button id="applyBlockedBtn" type="button">Apply Blocks</button>
+      </div>
+
+      <div class="panel">
+        <h2>Route Search</h2>
+        <div class="grid-2">
+          <label>Source<input id="sourceInput" type="number" min="1" value="1"></label>
+          <label>Destination<input id="destinationInput" type="number" min="1" value="8"></label>
+        </div>
+        <div class="button-row">
+          <button id="dijkstraBtn" type="button">Dijkstra</button>
+          <button id="bfsBtn" class="secondary" type="button">BFS</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Shelters</h2>
+        <label for="shelterInput">Shelter locations</label>
+        <input id="shelterInput" type="text" value="6, 8" placeholder="Example: 6, 8">
+        <button id="shelterBtn" type="button">Nearest Shelter</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Graph Algorithm Visualizer</p>
+          <h2>Emergency Route Dashboard</h2>
+        </div>
+        <button id="sampleBtn" class="secondary" type="button">Load Sample Map</button>
+      </header>
+
+      <section class="canvas-panel">
+        <canvas id="mapCanvas" width="980" height="560"></canvas>
+      </section>
+
+      <section class="results-grid">
+        <article class="result-card">
+          <p class="metric-label">Selected Algorithm</p>
+          <h3 id="algorithmName">Ready</h3>
+        </article>
+        <article class="result-card">
+          <p class="metric-label">Route</p>
+          <h3 id="routeText">No route selected</h3>
+        </article>
+        <article class="result-card">
+          <p class="metric-label">Cost</p>
+          <h3 id="costText">-</h3>
+        </article>
+      </section>
+
+      <section class="table-panel">
+        <div class="section-title">
+          <h2>Road List</h2>
+          <button id="resetBtn" class="danger" type="button">Reset</button>
+        </div>
+        <div id="roadList" class="road-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
